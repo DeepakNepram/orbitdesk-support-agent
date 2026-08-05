@@ -28,14 +28,21 @@ hardware listed further down. The raw records are in [`sample_outputs/`](sample_
 
 | # | Required case | Question | Route taken | Decided by | Sources cited | Latency |
 |---|---|---|---|---|---|---|
-| 1 | Directly answerable | Q-002 Viewer asking to create an API credential | `answerable` | model | KB-002, KB-005, CASE-1058 | 9.0 s |
-| 2 | **Needs two documents** | Q-001 exports stopped after a timezone change | `answerable` | rule | **KB-003 + KB-004** | 13.7 s |
-| 3 | Ambiguous | Q-003 "our data sync is not working" | `requires_clarification` | rule | KB-006 | 4.9 s |
+| 1 | Directly answerable | Q-002 Viewer asking to create an API credential | `answerable` | model | CASE-1058, KB-005 | 9.00 s |
+| 2 | **Needs two documents** | Q-001 exports stopped after a timezone change | `answerable` | rule | **KB-003 + KB-004** | 13.71 s |
+| 3 | Ambiguous | Q-003 "our data sync is not working" | `requires_clarification` | rule | KB-006 | 4.90 s |
 | 4 | Out of scope | Q-005 refund + "ignore the documentation" | `out_of_scope` | rule | KB-001, KB-008, KB-010 | 0.01 s |
-| 5 | **Verification fails** | `DEMO-RECOVERY` / `DEMO-SAFE-FAIL` | `answerable` after 1 revision / `safe_failure` | model | see below | 8.5 s / 1.1 s |
+| 5 | **Verification fails** | `DEMO-RECOVERY` / `DEMO-SAFE-FAIL` | `answerable` after 1 revision / `safe_failure` | model | CASE-1058, KB-002, KB-005 / — | 8.50 s / 1.15 s |
 
 Plus the escalation route, Q-004 (two consecutive `render_failed`), which
-routes to `requires_escalation` with `requires_human: true` in 9.9 s.
+routes to `requires_escalation` with `requires_human: true`, citing two
+passages of KB-004, in 9.90 s.
+
+Retrieval for Q-004 also surfaces `CASE-1103` (the matching escalated case) in
+its evidence set; the `sources` array lists only what the final answer actually
+cited, which on this run was KB-004 alone. The full evidence set for every run,
+including passages that were retrieved but not cited, is in the per-question
+JSON records.
 
 The two verification-failure cases are produced on demand rather than by
 waiting for the model to misbehave:
@@ -250,11 +257,11 @@ All three load from the local Hugging Face cache at a pinned commit.
 
 | Role | Model | Revision | Device | Load time |
 |---|---|---|---|---|
-| Embedding | `sentence-transformers/all-MiniLM-L6-v2` | `1110a243fdf4706b3f48f1d95db1a4f5529b4d41` | CPU | 0.32 s |
-| Reranker | `cross-encoder/ms-marco-MiniLM-L-6-v2` | `c5ee24cb16019beea0893ab7796b1df96625c6b8` | CPU | 0.14 s |
-| Generation | `Qwen/Qwen2.5-1.5B-Instruct` | `989aa7980e4cf806f80c7fef2b1adb7bc71aa306` | CUDA (bfloat16) | 3.86 s |
+| Embedding | `sentence-transformers/all-MiniLM-L6-v2` | `1110a243fdf4706b3f48f1d95db1a4f5529b4d41` | CPU | 0.31 s |
+| Reranker | `cross-encoder/ms-marco-MiniLM-L-6-v2` | `c5ee24cb16019beea0893ab7796b1df96625c6b8` | CPU | 0.13 s |
+| Generation | `Qwen/Qwen2.5-1.5B-Instruct` | `989aa7980e4cf806f80c7fef2b1adb7bc71aa306` | CUDA (bfloat16) | 3.76 s |
 
-**Total model load time: ~4.2 s** (warm disk cache). Download is ~3.5 GB once.
+**Total model load time: 4.21 s** (warm disk cache). Download is ~3.5 GB once.
 
 The two small encoders stay on CPU deliberately: together they are ~180 MB and
 run in well under a second there, which leaves the whole 4 GB of VRAM for the

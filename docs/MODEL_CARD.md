@@ -56,9 +56,9 @@ Recorded by `scripts/run_samples.py` on the hardware below.
 
 | Model | Load time |
 |---|---|
-| Embedding | 0.32 s |
-| Reranker | 0.14 s |
-| Generator | 3.86 s |
+| Embedding | 0.31 s |
+| Reranker | 0.13 s |
+| Generator | 3.76 s |
 | **Total** | **4.21 s** |
 
 Loading is lazy: the out-of-scope route never touches the generator at all.
