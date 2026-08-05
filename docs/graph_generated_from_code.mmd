@@ -1,0 +1,38 @@
+---
+config:
+  flowchart:
+    curve: linear
+---
+graph TD;
+	__start__([<p>__start__</p>]):::first
+	ingest(ingest)
+	triage(triage)
+	retrieve(retrieve)
+	generate(generate)
+	verify(verify)
+	revise(revise)
+	refuse(refuse)
+	weak_evidence(weak_evidence)
+	safe_failure(safe_failure)
+	finalize(finalize)
+	__end__([<p>__end__</p>]):::last
+	__start__ --> ingest;
+	generate --> verify;
+	ingest --> triage;
+	refuse --> finalize;
+	retrieve -.-> generate;
+	retrieve -.-> safe_failure;
+	retrieve -.-> weak_evidence;
+	revise --> verify;
+	safe_failure --> finalize;
+	triage -.-> refuse;
+	triage -.-> retrieve;
+	triage -.-> safe_failure;
+	verify -.-> finalize;
+	verify -.-> revise;
+	verify -.-> safe_failure;
+	weak_evidence --> finalize;
+	finalize --> __end__;
+	classDef default fill:#f2f0ff,line-height:1.2
+	classDef first fill-opacity:0
+	classDef last fill:#bfb6fc

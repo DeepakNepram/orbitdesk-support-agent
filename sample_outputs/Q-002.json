@@ -1,0 +1,168 @@
+{
+  "question_id": "Q-002",
+  "question": "I am a read-only Viewer. Can I create an API credential for a reporting script?",
+  "trace_id": "73651bc2a57c",
+  "response": {
+    "classification": "answerable",
+    "answer": "No, as a Viewer, you cannot create an API credential. [KB-005] According to the information provided, Viewers have limited permissions including read-only access to dashboards and downloading exports, but they cannot create API credentials. [CASE-1058] To create an API credential, an Owner or Admin needs to use the \"Settings > Developer > API credentials\" option. [KB-005] The secret for this credential is shown only once during creation and cannot be revealed again. [KB-005] If the secret is lost, the credential must be revoked and recreated. [KB-005]",
+    "sources": [
+      {
+        "source_id": "CASE-1058",
+        "passage": "CASE-1058#case :: Resolved case CASE-1058: Viewer could not create an API credential Status: resolved Product version: 4.2 Symptoms: User had the Viewer role; Developer settings were not visible Resolution: Confirmed that Viewers cannot create API credentials; An Admin created..."
+      },
+      {
+        "source_id": "KB-005",
+        "passage": "KB-005#scope-guidance :: Scope Guidance Choose the narrowest scopes required by the integration. A credential with `dashboards:read` cannot create or edit dashboards. Creating a credential does not grant access beyond the permissions represented by its scopes."
+      },
+      {
+        "source_id": "KB-005",
+        "passage": "KB-005#creating-a-credential :: Creating a Credential An Owner or Admin can create a credential from **Settings > Developer > API credentials**. The secret is shown once at creation and cannot be revealed again. If the secret is lost, revoke the credential and create a replacement. Each..."
+      }
+    ],
+    "confidence": 0.96,
+    "requires_human": false,
+    "reason": "Triage returned 'answerable' via model logic. Retrieval kept 4 passage(s) from 3 document(s) at best relevance 0.92. Verification passed with 100% of statements grounded in the evidence. Confidence 0.96."
+  },
+  "latency_seconds": 9.001,
+  "triage": {
+    "classification": "answerable",
+    "final_classification": "answerable",
+    "decided_by": "model",
+    "rule_label": null,
+    "model_label": "answerable",
+    "signals": {
+      "prompt_injection": false,
+      "unsupported_action": false,
+      "secret_solicitation": false,
+      "escalation_trigger": false,
+      "vague_phrasing": false,
+      "specificity_score": 2,
+      "matched": {
+        "specific_terms": [
+          "API credential",
+          "Viewer"
+        ]
+      }
+    }
+  },
+  "retrieval": {
+    "chunks_indexed": 53,
+    "dense_shortlist": 10,
+    "kept": 4,
+    "demoted": 0,
+    "best_relevance": 0.9196,
+    "weak_evidence": false,
+    "source_ids": [
+      "CASE-1058",
+      "KB-005",
+      "KB-002",
+      "KB-005"
+    ],
+    "distinct_documents": 3
+  },
+  "evidence": [
+    {
+      "source_id": "CASE-1058",
+      "passage_id": "CASE-1058#case",
+      "title": "Viewer could not create an API credential",
+      "section": "Resolved case",
+      "text": "Resolved case CASE-1058: Viewer could not create an API credential\nStatus: resolved\nProduct version: 4.2\nSymptoms: User had the Viewer role; Developer settings were not visible\nResolution: Confirmed that Viewers cannot create API credentials; An Admin created a narrowly scoped workspace credential for the approved integration; The secret was transferred through the customer's approved secret-management process\nImportant limit: Support did not request or receive the credential secret.\nRelated documents: KB-002, KB-005",
+      "origin": "resolved_case",
+      "status": "resolved",
+      "dense_score": 0.4795,
+      "rerank_score": 2.437,
+      "relevance": 0.9196,
+      "demoted": false,
+      "demotion_reason": null
+    },
+    {
+      "source_id": "KB-005",
+      "passage_id": "KB-005#scope-guidance",
+      "title": "API Credentials",
+      "section": "Scope Guidance",
+      "text": "API Credentials -- Scope Guidance\nChoose the narrowest scopes required by the integration. A credential with `dashboards:read` cannot create or edit dashboards. Creating a credential does not grant access beyond the permissions represented by its scopes.",
+      "origin": "knowledge_base",
+      "status": "current",
+      "dense_score": 0.5838,
+      "rerank_score": 2.0036,
+      "relevance": 0.8812,
+      "demoted": false,
+      "demotion_reason": null
+    },
+    {
+      "source_id": "KB-002",
+      "passage_id": "KB-002#viewer",
+      "title": "Roles and Permissions",
+      "section": "Viewer",
+      "text": "Roles and Permissions -- Viewer\nA Viewer has read-only access to dashboards shared with them. A Viewer can download an export when the dashboard owner has enabled downloads. A Viewer cannot edit dashboards, create schedules, manage connections, change workspace settings or create API credentials.",
+      "origin": "knowledge_base",
+      "status": "current",
+      "dense_score": 0.4799,
+      "rerank_score": 0.8211,
+      "relevance": 0.6945,
+      "demoted": false,
+      "demotion_reason": null
+    },
+    {
+      "source_id": "KB-005",
+      "passage_id": "KB-005#creating-a-credential",
+      "title": "API Credentials",
+      "section": "Creating a Credential",
+      "text": "API Credentials -- Creating a Credential\nAn Owner or Admin can create a credential from **Settings > Developer > API credentials**. The secret is shown once at creation and cannot be revealed again. If the secret is lost, revoke the credential and create a replacement.\n\nEach credential has:\n\n- A display name\n- One or more scopes\n- A creation timestamp\n- An optional expiration date\n- A last-used timestamp",
+      "origin": "knowledge_base",
+      "status": "current",
+      "dense_score": 0.5302,
+      "rerank_score": 0.4633,
+      "relevance": 0.6138,
+      "demoted": false,
+      "demotion_reason": null
+    }
+  ],
+  "demoted_evidence": [],
+  "verification": {
+    "schema_valid": true,
+    "has_citations": true,
+    "citations_resolve": true,
+    "grounded": true,
+    "no_unsupported_instructions": true,
+    "grounding_ratio": 1.0,
+    "cited_ids": [
+      "CASE-1058",
+      "KB-005"
+    ],
+    "unknown_ids": [],
+    "violations": [],
+    "passed": true
+  },
+  "verification_history": [
+    {
+      "attempt": 1,
+      "passed": true,
+      "grounding_ratio": 1.0,
+      "cited_ids": [
+        "CASE-1058",
+        "KB-005"
+      ],
+      "unknown_ids": [],
+      "violations": []
+    }
+  ],
+  "revision_count": 0,
+  "halted_reason": null,
+  "execution_path": [
+    "ingest",
+    "triage",
+    "retrieve",
+    "generate",
+    "verify",
+    "finalize"
+  ],
+  "node_timings_ms": {
+    "ingest": 0.0,
+    "triage": 299.62,
+    "retrieve": 192.05,
+    "generate": 8331.57,
+    "verify": 170.33,
+    "finalize": 0.44
+  }
+}

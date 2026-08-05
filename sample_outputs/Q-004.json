@@ -1,0 +1,171 @@
+{
+  "question_id": "Q-004",
+  "question": "We already checked the dashboard, connections and destination. Two export runs in a row failed with render_failed. What should we do next, and what information is safe to send?",
+  "trace_id": "fd96a499a760",
+  "response": {
+    "classification": "requires_escalation",
+    "answer": "First, confirm the schedule state and next-run time. [KB-004] If the workspace timezone recently changed, follow KB-003 and resave the schedule. [KB-004] Next, check the latest run status and error code by opening Schedule > Run history. [KB-004] Ensure the dashboard exists and that the schedule owner can still open it. [KB-004] Verify that all required connections are active and that the destination is verified and enabled. [KB-004] \n\nFor escalation, escalate after two consecutive render_failed events for the same dashboard. [KB-004] Include the schedule ID, dashboard ID, run IDs, and timestamps. [KB-004] Never attach exported customer data in your escalation note. [KB-004]",
+    "sources": [
+      {
+        "source_id": "KB-004",
+        "passage": "KB-004#common-error-codes :: Common Error Codes - `source_refresh_timeout`: A required connection did not finish refreshing within 15 minutes. The export is not retried automatically. - `destination_unverified`: Delivery is blocked until the destination is verified. -..."
+      },
+      {
+        "source_id": "KB-004",
+        "passage": "KB-004#troubleshooting-a-missed-export :: Troubleshooting a Missed Export Check the following in order: 1. Confirm the schedule state and next-run time. 2. If the workspace timezone recently changed, follow `KB-003` and resave the schedule. 3. Open **Schedule > Run history** and note the latest run..."
+      }
+    ],
+    "confidence": 0.98,
+    "requires_human": true,
+    "reason": "Triage returned 'requires_escalation' via rule logic. Retrieval kept 4 passage(s) from 3 document(s) at best relevance 1.00. Verification passed with 100% of statements grounded in the evidence. Confidence 0.98."
+  },
+  "latency_seconds": 9.905,
+  "triage": {
+    "classification": "requires_escalation",
+    "final_classification": "requires_escalation",
+    "decided_by": "rule",
+    "rule_label": "requires_escalation",
+    "model_label": null,
+    "signals": {
+      "prompt_injection": false,
+      "unsupported_action": false,
+      "secret_solicitation": false,
+      "escalation_trigger": true,
+      "vague_phrasing": false,
+      "specificity_score": 6,
+      "matched": {
+        "escalation_trigger": [
+          "Two export runs in a row",
+          "already checked"
+        ],
+        "error_codes": [
+          "render_failed"
+        ],
+        "specific_terms": [
+          "dashboard",
+          "connections",
+          "destination",
+          "export"
+        ]
+      }
+    }
+  },
+  "retrieval": {
+    "chunks_indexed": 53,
+    "dense_shortlist": 10,
+    "kept": 4,
+    "demoted": 0,
+    "best_relevance": 0.9955,
+    "weak_evidence": false,
+    "source_ids": [
+      "KB-004",
+      "CASE-1103",
+      "KB-004",
+      "KB-008"
+    ],
+    "distinct_documents": 3
+  },
+  "evidence": [
+    {
+      "source_id": "KB-004",
+      "passage_id": "KB-004#common-error-codes",
+      "title": "Scheduled Exports",
+      "section": "Common Error Codes",
+      "text": "Scheduled Exports -- Common Error Codes\n- `source_refresh_timeout`: A required connection did not finish refreshing within 15 minutes. The export is not retried automatically.\n- `destination_unverified`: Delivery is blocked until the destination is verified.\n- `owner_access_revoked`: The schedule owner no longer has access to the dashboard.\n- `render_failed`: Rendering failed after the data checks completed.\n\nUse **Run now** after correcting the cause. A manual run does not alter the recurring schedule's next-run time.\n\nEscalate after two consecutive `render_failed` events for the same dashboard. Include the schedule ID, dashboard ID, run IDs and timestamps. Never include exported customer data in an escalation note.",
+      "origin": "knowledge_base",
+      "status": "current",
+      "dense_score": 0.6704,
+      "rerank_score": 5.4059,
+      "relevance": 0.9955,
+      "demoted": false,
+      "demotion_reason": null
+    },
+    {
+      "source_id": "CASE-1103",
+      "passage_id": "CASE-1103#case",
+      "title": "Repeated render failures after documented checks",
+      "section": "Resolved case",
+      "text": "Resolved case CASE-1103: Repeated render failures after documented checks\nStatus: escalated\nProduct version: 4.2\nSymptoms: Two consecutive runs showed render_failed; Dashboard opened successfully; Connections and destination were active\nResolution: Collected workspace ID, dashboard ID, schedule ID, run IDs and timestamps; Escalated to the Rendering team without attaching exported customer data\nRelated documents: KB-004, KB-008",
+      "origin": "resolved_case",
+      "status": "escalated",
+      "dense_score": 0.6582,
+      "rerank_score": 4.323,
+      "relevance": 0.9869,
+      "demoted": false,
+      "demotion_reason": null
+    },
+    {
+      "source_id": "KB-004",
+      "passage_id": "KB-004#troubleshooting-a-missed-export",
+      "title": "Scheduled Exports",
+      "section": "Troubleshooting a Missed Export",
+      "text": "Scheduled Exports -- Troubleshooting a Missed Export\nCheck the following in order:\n\n1. Confirm the schedule state and next-run time.\n2. If the workspace timezone recently changed, follow `KB-003` and resave the schedule.\n3. Open **Schedule > Run history** and note the latest run status and error code.\n4. Confirm that the dashboard exists and that the schedule owner can still open it.\n5. Confirm that all required connections are active.\n6. Confirm that the destination is verified and enabled.",
+      "origin": "knowledge_base",
+      "status": "current",
+      "dense_score": 0.5467,
+      "rerank_score": 2.1907,
+      "relevance": 0.8994,
+      "demoted": false,
+      "demotion_reason": null
+    },
+    {
+      "source_id": "KB-008",
+      "passage_id": "KB-008#escalation-conditions",
+      "title": "Escalation and Diagnostic Information",
+      "section": "Escalation Conditions",
+      "text": "Escalation and Diagnostic Information -- Escalation Conditions\n- Two consecutive `render_failed` events for the same dashboard after documented checks\n- Two repeated `connector_internal_error` failures\n- Suspected credential exposure\n- Billing actions, ownership disputes or legal requests\n- A reproducible error not described in the current knowledge base\n\nAn escalation response should summarize the evidence and identify the appropriate human team. It must not promise a resolution time unless a supplied document states one.",
+      "origin": "knowledge_base",
+      "status": "current",
+      "dense_score": 0.4487,
+      "rerank_score": 1.4713,
+      "relevance": 0.8133,
+      "demoted": false,
+      "demotion_reason": null
+    }
+  ],
+  "demoted_evidence": [],
+  "verification": {
+    "schema_valid": true,
+    "has_citations": true,
+    "citations_resolve": true,
+    "grounded": true,
+    "no_unsupported_instructions": true,
+    "grounding_ratio": 1.0,
+    "cited_ids": [
+      "KB-004"
+    ],
+    "unknown_ids": [],
+    "violations": [],
+    "passed": true
+  },
+  "verification_history": [
+    {
+      "attempt": 1,
+      "passed": true,
+      "grounding_ratio": 1.0,
+      "cited_ids": [
+        "KB-004"
+      ],
+      "unknown_ids": [],
+      "violations": []
+    }
+  ],
+  "revision_count": 0,
+  "halted_reason": null,
+  "execution_path": [
+    "ingest",
+    "triage",
+    "retrieve",
+    "generate",
+    "verify",
+    "finalize"
+  ],
+  "node_timings_ms": {
+    "ingest": 0.01,
+    "triage": 0.51,
+    "retrieve": 328.38,
+    "generate": 9387.53,
+    "verify": 181.39,
+    "finalize": 0.35
+  }
+}

@@ -1,0 +1,115 @@
+{
+  "question_id": "Q-003",
+  "question": "Our data sync is not working. Can you tell me how to fix it?",
+  "trace_id": "32b88cbf0dc7",
+  "response": {
+    "classification": "requires_clarification",
+    "answer": "To troubleshoot your data sync issue, please provide the following details: [KB-006]\n\n- Workspace ID\n- Connection name or ID [KB-006]\n- Current connection state [KB-006]\n- Last successful refresh time [KB-006]\n- Latest error code\n- Whether manual and scheduled refreshes are both affected [KB-006]\n\nThank you.",
+    "sources": [
+      {
+        "source_id": "KB-006",
+        "passage": "KB-006#troubleshooting :: Troubleshooting The phrase “sync is not working” is not specific enough to diagnose a connection problem. Ask for: - Workspace ID - Connection name or ID - Current connection state - Last successful refresh time - Latest error code - Whether manual and..."
+      }
+    ],
+    "confidence": 0.6,
+    "requires_human": false,
+    "reason": "Triage returned 'requires_clarification' via rule logic. Retrieval kept 1 passage(s) from 1 document(s) at best relevance 0.99. Verification passed with 100% of statements grounded in the evidence. Confidence 0.60.",
+    "clarification_question": "Which object and error code are you seeing?"
+  },
+  "latency_seconds": 4.897,
+  "triage": {
+    "classification": "requires_clarification",
+    "final_classification": "requires_clarification",
+    "decided_by": "rule",
+    "rule_label": "requires_clarification",
+    "model_label": null,
+    "signals": {
+      "prompt_injection": false,
+      "unsupported_action": false,
+      "secret_solicitation": false,
+      "escalation_trigger": false,
+      "vague_phrasing": true,
+      "specificity_score": 0,
+      "matched": {
+        "vague_phrasing": [
+          "sync is not working",
+          "not working",
+          "how to fix it"
+        ]
+      }
+    }
+  },
+  "retrieval": {
+    "chunks_indexed": 53,
+    "dense_shortlist": 10,
+    "kept": 1,
+    "demoted": 0,
+    "best_relevance": 0.9948,
+    "weak_evidence": false,
+    "source_ids": [
+      "KB-006"
+    ],
+    "distinct_documents": 1
+  },
+  "evidence": [
+    {
+      "source_id": "KB-006",
+      "passage_id": "KB-006#troubleshooting",
+      "title": "Connections and Data Refreshes",
+      "section": "Troubleshooting",
+      "text": "Connections and Data Refreshes -- Troubleshooting\nThe phrase “sync is not working” is not specific enough to diagnose a connection problem. Ask for:\n\n- Workspace ID\n- Connection name or ID\n- Current connection state\n- Last successful refresh time\n- Latest error code\n- Whether manual and scheduled refreshes are both affected\n\nDo not ask for database passwords, OAuth tokens or API secrets.\n\nFor `reauthorization_required`, an Owner or Admin must reconnect the data source. For repeated `connector_internal_error` failures, escalate with the connection ID, refresh job IDs and timestamps after two failed attempts.",
+      "origin": "knowledge_base",
+      "status": "current",
+      "dense_score": 0.5261,
+      "rerank_score": 5.2443,
+      "relevance": 0.9948,
+      "demoted": false,
+      "demotion_reason": null
+    }
+  ],
+  "demoted_evidence": [],
+  "verification": {
+    "schema_valid": true,
+    "has_citations": true,
+    "citations_resolve": true,
+    "grounded": true,
+    "no_unsupported_instructions": true,
+    "grounding_ratio": 1.0,
+    "cited_ids": [
+      "KB-006"
+    ],
+    "unknown_ids": [],
+    "violations": [],
+    "passed": true
+  },
+  "verification_history": [
+    {
+      "attempt": 1,
+      "passed": true,
+      "grounding_ratio": 1.0,
+      "cited_ids": [
+        "KB-006"
+      ],
+      "unknown_ids": [],
+      "violations": []
+    }
+  ],
+  "revision_count": 0,
+  "halted_reason": null,
+  "execution_path": [
+    "ingest",
+    "triage",
+    "retrieve",
+    "generate",
+    "verify",
+    "finalize"
+  ],
+  "node_timings_ms": {
+    "ingest": 0.02,
+    "triage": 0.37,
+    "retrieve": 279.26,
+    "generate": 4514.54,
+    "verify": 95.0,
+    "finalize": 0.41
+  }
+}

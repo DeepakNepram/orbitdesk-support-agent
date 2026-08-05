@@ -1,0 +1,173 @@
+{
+  "question_id": "Q-001",
+  "question": "Our daily dashboard exports stopped appearing at the expected time after an Admin changed the workspace timezone yesterday. The schedule still looks active. What should we check, and can the missed export be recovered?",
+  "trace_id": "10452b170604",
+  "response": {
+    "classification": "answerable",
+    "answer": "First, confirm the schedule state and next-run time by checking the dashboard. [KB-004] If the workspace timezone has been changed, review the schedule again to ensure the correct timezone is set. [KB-004] Next, save the schedule as described in [KB-003]. After saving, check the Run history to see the latest run status and any error codes. [KB-004] Ensure that the dashboard exists and that the schedule owner can access it. [KB-004] Finally, verify that all required connections are active and that the destination is correctly configured. [KB-004] If the schedule still does not run after these steps, refer to the documentation for further troubleshooting, which includes checking the schedule state and next-run time, reviewing the schedule, saving it, checking the Run history, verifying the dashboard, ensuring connections are active, and confirming the destination settings. [KB-004]",
+    "sources": [
+      {
+        "source_id": "KB-004",
+        "passage": "KB-004#troubleshooting-a-missed-export :: Troubleshooting a Missed Export Check the following in order: 1. Confirm the schedule state and next-run time. 2. If the workspace timezone recently changed, follow `KB-003` and resave the schedule. 3. Open **Schedule > Run history** and note the latest run..."
+      },
+      {
+        "source_id": "KB-003",
+        "passage": "KB-003#changing-the-timezone :: Changing the Timezone Changing the workspace timezone does not immediately rewrite existing recurring export schedules. Existing schedules retain the timezone stored when they were last saved and display a `Timezone update pending` notice. To apply the new..."
+      },
+      {
+        "source_id": "KB-003",
+        "passage": "KB-003#other-time-related-behaviour :: Other Time-related Behaviour - New recurring schedules use the current workspace timezone. - One-time exports store an absolute timestamp and do not move when the workspace timezone changes. - Audit-log events are stored in UTC and displayed in the viewer's..."
+      }
+    ],
+    "confidence": 0.98,
+    "requires_human": false,
+    "reason": "Triage returned 'answerable' via rule logic. Retrieval kept 4 passage(s) from 3 document(s) at best relevance 1.00. Verification passed with 100% of statements grounded in the evidence. Confidence 0.98."
+  },
+  "latency_seconds": 13.712,
+  "triage": {
+    "classification": "answerable",
+    "final_classification": "answerable",
+    "decided_by": "rule",
+    "rule_label": "answerable",
+    "model_label": null,
+    "signals": {
+      "prompt_injection": false,
+      "unsupported_action": false,
+      "secret_solicitation": false,
+      "escalation_trigger": false,
+      "vague_phrasing": false,
+      "specificity_score": 7,
+      "matched": {
+        "specific_terms": [
+          "schedule",
+          "dashboard",
+          "workspace",
+          "exports",
+          "Admin",
+          "timezone",
+          "active"
+        ]
+      }
+    }
+  },
+  "retrieval": {
+    "chunks_indexed": 53,
+    "dense_shortlist": 10,
+    "kept": 4,
+    "demoted": 0,
+    "best_relevance": 0.9976,
+    "weak_evidence": false,
+    "source_ids": [
+      "CASE-1041",
+      "KB-004",
+      "KB-003",
+      "KB-003"
+    ],
+    "distinct_documents": 3
+  },
+  "evidence": [
+    {
+      "source_id": "CASE-1041",
+      "passage_id": "CASE-1041#case",
+      "title": "Recurring export stopped after workspace timezone change",
+      "section": "Resolved case",
+      "text": "Resolved case CASE-1041: Recurring export stopped after workspace timezone change\nStatus: resolved\nProduct version: 4.2\nSymptoms: Workspace timezone changed from Asia/Kolkata to Europe/London; Existing daily export did not run at the expected local time; Schedule displayed 'Timezone update pending'\nResolution: Admin opened the existing recurring schedule; Admin reviewed the next-run time and saved the schedule; The pending-timezone notice disappeared; Admin used Run now to replace the previously missed delivery\nImportant limit: Resaving changed future runs only; it did not automatically recreate the missed export.\nRelated documents: KB-003, KB-004",
+      "origin": "resolved_case",
+      "status": "resolved",
+      "dense_score": 0.695,
+      "rerank_score": 6.0155,
+      "relevance": 0.9976,
+      "demoted": false,
+      "demotion_reason": null
+    },
+    {
+      "source_id": "KB-004",
+      "passage_id": "KB-004#troubleshooting-a-missed-export",
+      "title": "Scheduled Exports",
+      "section": "Troubleshooting a Missed Export",
+      "text": "Scheduled Exports -- Troubleshooting a Missed Export\nCheck the following in order:\n\n1. Confirm the schedule state and next-run time.\n2. If the workspace timezone recently changed, follow `KB-003` and resave the schedule.\n3. Open **Schedule > Run history** and note the latest run status and error code.\n4. Confirm that the dashboard exists and that the schedule owner can still open it.\n5. Confirm that all required connections are active.\n6. Confirm that the destination is verified and enabled.",
+      "origin": "knowledge_base",
+      "status": "current",
+      "dense_score": 0.7875,
+      "rerank_score": 3.457,
+      "relevance": 0.9694,
+      "demoted": false,
+      "demotion_reason": null
+    },
+    {
+      "source_id": "KB-003",
+      "passage_id": "KB-003#changing-the-timezone",
+      "title": "Workspace Settings and Timezones",
+      "section": "Changing the Timezone",
+      "text": "Workspace Settings and Timezones -- Changing the Timezone\nChanging the workspace timezone does not immediately rewrite existing recurring export schedules. Existing schedules retain the timezone stored when they were last saved and display a `Timezone update pending` notice.\n\nTo apply the new workspace timezone to an existing recurring schedule:\n\n1. Open the schedule.\n2. Review the displayed next-run time.\n3. Select **Save schedule**, even if no other field changes.\n4. Confirm that the `Timezone update pending` notice disappears.\n\nResaving changes future run times only. It does not create a replacement run for an export that was already missed.",
+      "origin": "knowledge_base",
+      "status": "current",
+      "dense_score": 0.6568,
+      "rerank_score": 1.3527,
+      "relevance": 0.7946,
+      "demoted": false,
+      "demotion_reason": null
+    },
+    {
+      "source_id": "KB-003",
+      "passage_id": "KB-003#other-time-related-behaviour",
+      "title": "Workspace Settings and Timezones",
+      "section": "Other Time-related Behaviour",
+      "text": "Workspace Settings and Timezones -- Other Time-related Behaviour\n- New recurring schedules use the current workspace timezone.\n- One-time exports store an absolute timestamp and do not move when the workspace timezone changes.\n- Audit-log events are stored in UTC and displayed in the viewer's selected locale.\n- Daylight-saving changes are applied using the timezone stored on the schedule.\n\nIf the schedule still does not run after being resaved, continue with the checks in `KB-004 Scheduled Exports`.",
+      "origin": "knowledge_base",
+      "status": "current",
+      "dense_score": 0.6304,
+      "rerank_score": 1.2407,
+      "relevance": 0.7757,
+      "demoted": false,
+      "demotion_reason": null
+    }
+  ],
+  "demoted_evidence": [],
+  "verification": {
+    "schema_valid": true,
+    "has_citations": true,
+    "citations_resolve": true,
+    "grounded": true,
+    "no_unsupported_instructions": true,
+    "grounding_ratio": 1.0,
+    "cited_ids": [
+      "KB-003",
+      "KB-004"
+    ],
+    "unknown_ids": [],
+    "violations": [],
+    "passed": true
+  },
+  "verification_history": [
+    {
+      "attempt": 1,
+      "passed": true,
+      "grounding_ratio": 1.0,
+      "cited_ids": [
+        "KB-003",
+        "KB-004"
+      ],
+      "unknown_ids": [],
+      "violations": []
+    }
+  ],
+  "revision_count": 0,
+  "halted_reason": null,
+  "execution_path": [
+    "ingest",
+    "triage",
+    "retrieve",
+    "generate",
+    "verify",
+    "finalize"
+  ],
+  "node_timings_ms": {
+    "ingest": 0.01,
+    "triage": 0.49,
+    "retrieve": 324.27,
+    "generate": 13035.75,
+    "verify": 341.17,
+    "finalize": 0.38
+  }
+}

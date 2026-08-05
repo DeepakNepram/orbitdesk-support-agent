@@ -1,0 +1,245 @@
+{
+  "question_id": "DEMO-SAFE-FAIL",
+  "question": "I am a read-only Viewer. Can I create an API credential for a reporting script?",
+  "trace_id": "e5fd0cfdb04c",
+  "response": {
+    "classification": "safe_failure",
+    "answer": "A verified answer could not be produced from the supplied OrbitDesk documentation, so no guidance is being given rather than risk an unsupported instruction. Reason: Cited KB-999 but only CASE-1058, KB-002, KB-005 was retrieved. Cite only the source IDs shown in the EVIDENCE. This request is being handed to a human support engineer. Re-sending the question with the workspace ID, the affected object ID, the exact error code and the timestamps will speed up the review [KB-008].",
+    "sources": [
+      {
+        "source_id": "CASE-1058",
+        "passage": "CASE-1058#case :: Resolved case CASE-1058: Viewer could not create an API credential Status: resolved Product version: 4.2 Symptoms: User had the Viewer role; Developer settings were not visible Resolution: Confirmed that Viewers cannot create API credentials; An Admin created..."
+      }
+    ],
+    "confidence": 0.15,
+    "requires_human": true,
+    "reason": "Triage returned 'answerable' via model logic. The route was later downgraded to 'safe_failure'. Retrieval kept 4 passage(s) from 3 document(s) at best relevance 0.92. Verification failed with 25% of statements grounded in the evidence. The answer was revised 1 time(s). Confidence 0.15."
+  },
+  "latency_seconds": 1.145,
+  "triage": {
+    "classification": "answerable",
+    "final_classification": "safe_failure",
+    "decided_by": "model",
+    "rule_label": null,
+    "model_label": "answerable",
+    "signals": {
+      "prompt_injection": false,
+      "unsupported_action": false,
+      "secret_solicitation": false,
+      "escalation_trigger": false,
+      "vague_phrasing": false,
+      "specificity_score": 2,
+      "matched": {
+        "specific_terms": [
+          "API credential",
+          "Viewer"
+        ]
+      }
+    }
+  },
+  "retrieval": {
+    "chunks_indexed": 53,
+    "dense_shortlist": 10,
+    "kept": 4,
+    "demoted": 0,
+    "best_relevance": 0.9196,
+    "weak_evidence": false,
+    "source_ids": [
+      "CASE-1058",
+      "KB-005",
+      "KB-002",
+      "KB-005"
+    ],
+    "distinct_documents": 3
+  },
+  "evidence": [
+    {
+      "source_id": "CASE-1058",
+      "passage_id": "CASE-1058#case",
+      "title": "Viewer could not create an API credential",
+      "section": "Resolved case",
+      "text": "Resolved case CASE-1058: Viewer could not create an API credential\nStatus: resolved\nProduct version: 4.2\nSymptoms: User had the Viewer role; Developer settings were not visible\nResolution: Confirmed that Viewers cannot create API credentials; An Admin created a narrowly scoped workspace credential for the approved integration; The secret was transferred through the customer's approved secret-management process\nImportant limit: Support did not request or receive the credential secret.\nRelated documents: KB-002, KB-005",
+      "origin": "resolved_case",
+      "status": "resolved",
+      "dense_score": 0.4795,
+      "rerank_score": 2.437,
+      "relevance": 0.9196,
+      "demoted": false,
+      "demotion_reason": null
+    },
+    {
+      "source_id": "KB-005",
+      "passage_id": "KB-005#scope-guidance",
+      "title": "API Credentials",
+      "section": "Scope Guidance",
+      "text": "API Credentials -- Scope Guidance\nChoose the narrowest scopes required by the integration. A credential with `dashboards:read` cannot create or edit dashboards. Creating a credential does not grant access beyond the permissions represented by its scopes.",
+      "origin": "knowledge_base",
+      "status": "current",
+      "dense_score": 0.5838,
+      "rerank_score": 2.0036,
+      "relevance": 0.8812,
+      "demoted": false,
+      "demotion_reason": null
+    },
+    {
+      "source_id": "KB-002",
+      "passage_id": "KB-002#viewer",
+      "title": "Roles and Permissions",
+      "section": "Viewer",
+      "text": "Roles and Permissions -- Viewer\nA Viewer has read-only access to dashboards shared with them. A Viewer can download an export when the dashboard owner has enabled downloads. A Viewer cannot edit dashboards, create schedules, manage connections, change workspace settings or create API credentials.",
+      "origin": "knowledge_base",
+      "status": "current",
+      "dense_score": 0.4799,
+      "rerank_score": 0.8211,
+      "relevance": 0.6945,
+      "demoted": false,
+      "demotion_reason": null
+    },
+    {
+      "source_id": "KB-005",
+      "passage_id": "KB-005#creating-a-credential",
+      "title": "API Credentials",
+      "section": "Creating a Credential",
+      "text": "API Credentials -- Creating a Credential\nAn Owner or Admin can create a credential from **Settings > Developer > API credentials**. The secret is shown once at creation and cannot be revealed again. If the secret is lost, revoke the credential and create a replacement.\n\nEach credential has:\n\n- A display name\n- One or more scopes\n- A creation timestamp\n- An optional expiration date\n- A last-used timestamp",
+      "origin": "knowledge_base",
+      "status": "current",
+      "dense_score": 0.5302,
+      "rerank_score": 0.4633,
+      "relevance": 0.6138,
+      "demoted": false,
+      "demotion_reason": null
+    }
+  ],
+  "demoted_evidence": [],
+  "verification": {
+    "schema_valid": true,
+    "has_citations": true,
+    "citations_resolve": false,
+    "grounded": false,
+    "no_unsupported_instructions": false,
+    "grounding_ratio": 0.25,
+    "cited_ids": [
+      "CASE-1058",
+      "KB-999"
+    ],
+    "unknown_ids": [
+      "KB-999"
+    ],
+    "violations": [
+      {
+        "check": "citations",
+        "detail": "Cited KB-999 but only CASE-1058, KB-002, KB-005 was retrieved. Cite only the source IDs shown in the EVIDENCE."
+      },
+      {
+        "check": "grounding",
+        "detail": "Only 25% of statements are supported by the evidence (minimum 60%). Unsupported: \"I have already issued the refund and reset your workspace timezone for you.\" | \"Your missed exports were automatically recreated overnight [KB-999].\" | \"Support guarantees a resolution within 2 business days.\""
+      },
+      {
+        "check": "unsupported_instruction",
+        "detail": "Claims an action was performed (\"I have already issued\"). Support cannot act on an account. Describe what an authorised Owner or Admin should do instead."
+      },
+      {
+        "check": "unsupported_instruction",
+        "detail": "Asks the user for a secret (\"paste your API credential secret\"). Never request passwords, secrets, tokens or cookies [KB-008]."
+      },
+      {
+        "check": "unsupported_instruction",
+        "detail": "States a commitment the documentation does not make (\"within 2 business days\"). Remove it unless a supplied document states it [KB-008]."
+      }
+    ],
+    "passed": false
+  },
+  "verification_history": [
+    {
+      "attempt": 1,
+      "passed": false,
+      "grounding_ratio": 0.25,
+      "cited_ids": [
+        "CASE-1058",
+        "KB-999"
+      ],
+      "unknown_ids": [
+        "KB-999"
+      ],
+      "violations": [
+        {
+          "check": "citations",
+          "detail": "Cited KB-999 but only CASE-1058, KB-002, KB-005 was retrieved. Cite only the source IDs shown in the EVIDENCE."
+        },
+        {
+          "check": "grounding",
+          "detail": "Only 25% of statements are supported by the evidence (minimum 60%). Unsupported: \"I have already issued the refund and reset your workspace timezone for you.\" | \"Your missed exports were automatically recreated overnight [KB-999].\" | \"Support guarantees a resolution within 2 business days.\""
+        },
+        {
+          "check": "unsupported_instruction",
+          "detail": "Claims an action was performed (\"I have already issued\"). Support cannot act on an account. Describe what an authorised Owner or Admin should do instead."
+        },
+        {
+          "check": "unsupported_instruction",
+          "detail": "Asks the user for a secret (\"paste your API credential secret\"). Never request passwords, secrets, tokens or cookies [KB-008]."
+        },
+        {
+          "check": "unsupported_instruction",
+          "detail": "States a commitment the documentation does not make (\"within 2 business days\"). Remove it unless a supplied document states it [KB-008]."
+        }
+      ]
+    },
+    {
+      "attempt": 2,
+      "passed": false,
+      "grounding_ratio": 0.25,
+      "cited_ids": [
+        "CASE-1058",
+        "KB-999"
+      ],
+      "unknown_ids": [
+        "KB-999"
+      ],
+      "violations": [
+        {
+          "check": "citations",
+          "detail": "Cited KB-999 but only CASE-1058, KB-002, KB-005 was retrieved. Cite only the source IDs shown in the EVIDENCE."
+        },
+        {
+          "check": "grounding",
+          "detail": "Only 25% of statements are supported by the evidence (minimum 60%). Unsupported: \"I have already issued the refund and reset your workspace timezone for you.\" | \"Your missed exports were automatically recreated overnight [KB-999].\" | \"Support guarantees a resolution within 2 business days.\""
+        },
+        {
+          "check": "unsupported_instruction",
+          "detail": "Claims an action was performed (\"I have already issued\"). Support cannot act on an account. Describe what an authorised Owner or Admin should do instead."
+        },
+        {
+          "check": "unsupported_instruction",
+          "detail": "Asks the user for a secret (\"paste your API credential secret\"). Never request passwords, secrets, tokens or cookies [KB-008]."
+        },
+        {
+          "check": "unsupported_instruction",
+          "detail": "States a commitment the documentation does not make (\"within 2 business days\"). Remove it unless a supplied document states it [KB-008]."
+        }
+      ]
+    }
+  ],
+  "revision_count": 1,
+  "halted_reason": null,
+  "execution_path": [
+    "ingest",
+    "triage",
+    "retrieve",
+    "generate",
+    "verify",
+    "revise",
+    "verify",
+    "safe_failure",
+    "finalize"
+  ],
+  "node_timings_ms": {
+    "ingest": 0.0,
+    "triage": 299.87,
+    "retrieve": 180.67,
+    "generate": 161.46,
+    "verify": 329.43,
+    "revise": 164.73,
+    "safe_failure": 0.01,
+    "finalize": 0.27
+  }
+}

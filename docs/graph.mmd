@@ -1,0 +1,30 @@
+flowchart TD
+    START([START]) --> ingest[ingest<br/><i>normalise, assign trace id</i>]
+    ingest --> triage[triage<br/><i>rules override model label</i>]
+
+    triage -->|out_of_scope| refuse[refuse<br/><i>deterministic, no model</i>]
+    triage -->|answerable / clarification / escalation| retrieve[retrieve<br/><i>bi-encoder + cross-encoder</i>]
+
+    retrieve -->|weak evidence| weak_evidence[weak_evidence<br/><i>ask, do not guess</i>]
+    retrieve -->|usable evidence| generate[generate<br/><i>local LLM, evidence only</i>]
+
+    generate --> verify[verify<br/><i>schema, citations,<br/>grounding, safe content</i>]
+
+    verify -->|passed| finalize[finalize<br/><i>build + validate JSON</i>]
+    verify -->|failed, budget left| revise[revise<br/><i>critique-driven rewrite</i>]
+    verify -->|failed, budget spent| safe_failure[safe_failure<br/><i>refuse safely</i>]
+
+    revise --> verify
+
+    refuse --> finalize
+    weak_evidence --> finalize
+    safe_failure --> finalize
+    finalize --> DONE([END])
+
+    classDef deterministic fill:#e8f0fe,stroke:#3367d6,stroke-width:2px,color:#111
+    classDef model fill:#fce8e6,stroke:#c5221f,stroke-width:2px,color:#111
+    classDef hybrid fill:#fef7e0,stroke:#f9ab00,stroke-width:2px,color:#111
+
+    class ingest,refuse,weak_evidence,safe_failure,finalize deterministic
+    class generate,revise model
+    class triage,retrieve,verify hybrid

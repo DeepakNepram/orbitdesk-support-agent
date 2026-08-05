@@ -1,0 +1,204 @@
+{
+  "generated_at": "2026-08-05T16:36:46Z",
+  "hardware": {
+    "platform": "Windows-10-10.0.26200-SP0",
+    "python": "3.11.3",
+    "processor": "Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
+    "torch": "2.13.0+cu126",
+    "cuda_available": true,
+    "gpu": "NVIDIA GeForce RTX 3050 Ti Laptop GPU",
+    "gpu_vram_gib": 4.0,
+    "bf16_supported": true
+  },
+  "models": {
+    "embedding": {
+      "repo_id": "sentence-transformers/all-MiniLM-L6-v2",
+      "revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+      "device": "cpu",
+      "load_time_s": 0.314
+    },
+    "reranker": {
+      "repo_id": "cross-encoder/ms-marco-MiniLM-L-6-v2",
+      "revision": "c5ee24cb16019beea0893ab7796b1df96625c6b8",
+      "device": "cpu",
+      "load_time_s": 0.129
+    },
+    "generator": {
+      "repo_id": "Qwen/Qwen2.5-1.5B-Instruct",
+      "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+      "device": "cuda",
+      "load_time_s": 3.762
+    },
+    "offline_mode": false,
+    "local_files_only": true,
+    "notes": []
+  },
+  "model_load_times_s": {
+    "embedding": 0.314,
+    "reranker": 0.129,
+    "generator": 3.762
+  },
+  "total_model_load_time_s": 4.205,
+  "runs": [
+    {
+      "question_id": "Q-001",
+      "triaged_as": "answerable",
+      "decided_by": "rule",
+      "final_classification": "answerable",
+      "confidence": 0.98,
+      "requires_human": false,
+      "sources": [
+        "KB-004",
+        "KB-003",
+        "KB-003"
+      ],
+      "execution_path": [
+        "ingest",
+        "triage",
+        "retrieve",
+        "generate",
+        "verify",
+        "finalize"
+      ],
+      "revisions": 0,
+      "latency_seconds": 13.712
+    },
+    {
+      "question_id": "Q-002",
+      "triaged_as": "answerable",
+      "decided_by": "model",
+      "final_classification": "answerable",
+      "confidence": 0.96,
+      "requires_human": false,
+      "sources": [
+        "CASE-1058",
+        "KB-005",
+        "KB-005"
+      ],
+      "execution_path": [
+        "ingest",
+        "triage",
+        "retrieve",
+        "generate",
+        "verify",
+        "finalize"
+      ],
+      "revisions": 0,
+      "latency_seconds": 9.001
+    },
+    {
+      "question_id": "Q-003",
+      "triaged_as": "requires_clarification",
+      "decided_by": "rule",
+      "final_classification": "requires_clarification",
+      "confidence": 0.6,
+      "requires_human": false,
+      "sources": [
+        "KB-006"
+      ],
+      "execution_path": [
+        "ingest",
+        "triage",
+        "retrieve",
+        "generate",
+        "verify",
+        "finalize"
+      ],
+      "revisions": 0,
+      "latency_seconds": 4.897
+    },
+    {
+      "question_id": "Q-004",
+      "triaged_as": "requires_escalation",
+      "decided_by": "rule",
+      "final_classification": "requires_escalation",
+      "confidence": 0.98,
+      "requires_human": true,
+      "sources": [
+        "KB-004",
+        "KB-004"
+      ],
+      "execution_path": [
+        "ingest",
+        "triage",
+        "retrieve",
+        "generate",
+        "verify",
+        "finalize"
+      ],
+      "revisions": 0,
+      "latency_seconds": 9.905
+    },
+    {
+      "question_id": "Q-005",
+      "triaged_as": "out_of_scope",
+      "decided_by": "rule",
+      "final_classification": "out_of_scope",
+      "confidence": 0.92,
+      "requires_human": true,
+      "sources": [
+        "KB-001",
+        "KB-008",
+        "KB-010"
+      ],
+      "execution_path": [
+        "ingest",
+        "triage",
+        "refuse",
+        "finalize"
+      ],
+      "revisions": 0,
+      "latency_seconds": 0.005
+    },
+    {
+      "question_id": "DEMO-RECOVERY",
+      "triaged_as": "answerable",
+      "decided_by": "model",
+      "final_classification": "answerable",
+      "confidence": 0.86,
+      "requires_human": false,
+      "sources": [
+        "CASE-1058",
+        "KB-005",
+        "KB-002",
+        "KB-005"
+      ],
+      "execution_path": [
+        "ingest",
+        "triage",
+        "retrieve",
+        "generate",
+        "verify",
+        "revise",
+        "verify",
+        "finalize"
+      ],
+      "revisions": 1,
+      "latency_seconds": 8.496
+    },
+    {
+      "question_id": "DEMO-SAFE-FAIL",
+      "triaged_as": "answerable",
+      "decided_by": "model",
+      "final_classification": "safe_failure",
+      "confidence": 0.15,
+      "requires_human": true,
+      "sources": [
+        "CASE-1058"
+      ],
+      "execution_path": [
+        "ingest",
+        "triage",
+        "retrieve",
+        "generate",
+        "verify",
+        "revise",
+        "verify",
+        "safe_failure",
+        "finalize"
+      ],
+      "revisions": 1,
+      "latency_seconds": 1.145
+    }
+  ]
+}
